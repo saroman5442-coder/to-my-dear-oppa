@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>A Letter For You 💌</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1b1b1b, #3a3a3a);
+        font-family: Georgia, serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    /* Envelope */
+    .envelope {
+        width: 320px;
+        height: 210px;
+        background: #d9c7a7;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        transition: transform 0.4s ease;
+        margin: auto;
+    }
+
+    .envelope:hover {
+        transform: scale(1.03);
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 105px solid #c4ae89;
+        z-index: 2;
+    }
+
+    .heart {
+        position: absolute;
+        top: 75px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 45px;
+        z-index: 3;
+    }
+
+    .open-text {
+        margin-top: 25px;
+        color: white;
+        font-size: 18px;
+        opacity: 0.8;
+        animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0.3;
+        }
+    }
+
+    /* Letter */
+    .letter-page {
+        display: none;
+        width: min(700px, 95vw);
+        max-height: 90vh;
+        overflow-y: auto;
+        background: #f7f0df;
+        color: #2b2b2b;
+        padding: 50px 35px;
+        border-radius: 5px;
+        box-shadow: 0 20px 70px rgba(0,0,0,0.6);
+        text-align: left;
+        animation: appear 1s ease forwards;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .letter-page h1 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 40px;
+        font-weight: normal;
+    }
+
+    .letter-page p {
+        font-size: 20px;
+        line-height: 2;
+        letter-spacing: 0.3px;
+    }
+
+    .signature {
+        text-align: right;
+        margin-top: 40px;
+        font-size: 18px;
+        font-style: italic;
+    }
+
+    .heart-bottom {
+        text-align: center;
+        font-size: 30px;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 500px) {
+        .envelope {
+            width: 280px;
+            height: 185px;
+        }
+
+        .envelope::before {
+            border-left-width: 140px;
+            border-right-width: 140px;
+            border-top-width: 92px;
+        }
+
+        .letter-page {
+            padding: 35px 22px;
+        }
+
+        .letter-page p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+    }
+</style>
+
+</head><body><div class="container">
+
+    <div id="envelopeScreen">
+        <div class="envelope" onclick="openLetter()">
+            <div class="heart">♡</div>
+        </div>
+
+        <p class="open-text">
+            Click to open your letter 💌
+        </p>
+    </div>
+
+    <div class="letter-page" id="letter">
+
+        <h1>To My Dear Oppa ♡</h1>
+
+        <p>
+            To my dear Oppa,
+            <br><br>
+
+            Please don't be sad, and don't think too much.
+            I know you're sad about everything and everyone,
+            and that makes me sad too.
+            <br><br>
+
+            It hurts me to think that you have no one to rely on.
+            But please don't forget that you are the best General
+            and Oppa I've ever had in my life.
+            <br><br>
+
+            Even if our paths change,
+            even if we don't keep in touch anymore,
+            I'm sure you're going to shine in the future
+            and be a good role model for your sisters.
+            <br><br>
+
+            And please remember that you once had
+            a programmer friend who wrote you a letter
+            with code and a link. ♡ ^^
+        </p>
+
+        <div class="signature">
+            From your programmer friend ♡
+        </div>
+
+        <div class="heart-bottom">
+            ♡
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function openLetter() {
+        document.getElementById("envelopeScreen").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
